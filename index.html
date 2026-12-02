@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuisine — Discover Good Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">cuisine<span>.</span></a>
+
+        <nav>
+            <a href="#home" data-i18n="home">Home</a>
+            <a href="#recipes" data-i18n="recipes">Recipes</a>
+            <a href="#about" data-i18n="about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <select id="languageSelect" aria-label="Language">
+                <option value="en">🇬🇧 EN</option>
+                <option value="mn">🇲🇳 MN</option>
+            </select>
+
+            <button id="favoriteToggle" class="favorite-toggle">
+                ♡ <span id="favoriteCount">0</span>
+            </button>
+        </div>
+    </header>
+
+<button id="themeToggle" class="theme-toggle"
+        aria-label="Toggle dark mode">
+    ☾
+</button>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <p class="subtitle" data-i18n="subtitle">
+                GOOD FOOD, GOOD MOOD.
+            </p>
+
+            <h1>
+                <span data-i18n="heroTitle">Make every meal</span>
+                <span class="accent" data-i18n="special">special.</span>
+            </h1>
+
+            <p class="hero-description" data-i18n="heroDescription">
+                Discover delicious recipes and make something
+                wonderful every day.
+            </p>
+
+            <a href="#recipes" class="primary-button" data-i18n="explore">
+                Explore recipes →
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=85"
+                 alt="Fresh food">
+        </div>
+
+    </section>
+
+    <!-- Recipe Section -->
+    <section class="recipes-section" id="recipes">
+
+        <div class="section-heading">
+            <p class="subtitle" data-i18n="discover">DISCOVER</p>
+            <h2 data-i18n="popular">Popular recipes.</h2>
+            <p data-i18n="recipeDescription">
+                Find your next favorite meal.
+            </p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <span class="search-icon">⌕</span>
+
+            <input type="search"
+                   id="searchInput"
+                   placeholder="Search recipes..."
+                   aria-label="Search recipes">
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filters" id="categoryFilters">
+
+            <button class="filter active" data-category="all" data-i18n="all">
+                All
+            </button>
+
+            <button class="filter" data-category="breakfast" data-i18n="breakfast">
+                Breakfast
+            </button>
+
+            <button class="filter" data-category="lunch" data-i18n="lunch">
+                Lunch
+            </button>
+
+            <button class="filter" data-category="dinner" data-i18n="dinner">
+                Dinner
+            </button>
+
+            <button class="filter" data-category="dessert" data-i18n="dessert">
+                Dessert
+            </button>
+
+            <button class="filter" data-category="salad" data-i18n="salad">
+                Salad
+            </button>
+
+        </div>
+
+        <!-- Favorites Filter -->
+        <div class="results-bar">
+            <p id="resultCount"></p>
+
+            <button id="showFavorites" class="show-favorites">
+                ♡ <span data-i18n="favorites">Favorites</span>
+            </button>
+        </div>
+
+        <!-- Recipe Cards -->
+        <div class="recipe-grid" id="recipeGrid"></div>
+
+        <p id="emptyMessage" class="empty-message" hidden></p>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <p class="subtitle" data-i18n="aboutUs">ABOUT US</p>
+
+        <h2 data-i18n="aboutTitle">Food brings us together.</h2>
+
+        <p data-i18n="aboutDescription">
+            Cuisine is a place to discover simple, delicious recipes
+            and enjoy the art of cooking.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+            <h3>CONTACT INFORMATION</h3>
+
+            <p>Phone:
+                <a href="tel:+97650546181">
+                    +976 5054-6181
+                </a>
+            </p>
+
+            <p>Email:
+                <a href="mailto:mshield701@gmail.com">
+                    mshield701@gmail.com
+                </a>
+            </p>
+
+            <p>Location: Ulaanbaatar, Mongolia</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>SOCIAL MEDIA</h3>
+
+            <a href="https://www.instagram.com/okkk123_5/"
+               target="_blank" rel="noopener noreferrer"
+               class="social-link">
+                <span class="instagram-icon">◎</span>
+                Instagram
+            </a>
+
+            <a href="https://www.facebook.com/khaliguun.bayarsaikhan"
+               target="_blank" rel="noopener noreferrer"
+               class="social-link">
+                <span class="facebook-icon">f</span>
+                Facebook
+            </a>
+
+            <a href="https://youtu.be/dQw4w9WgXcQ?si=bEaPVlReCMByia56"
+               target="_blank" rel="noopener noreferrer"
+               class="social-link">
+                <span class="youtube-icon">▶</span>
+                YouTube
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Cuisine. All rights reserved.
+    </div>
+
+</footer>
+
+
+    <!-- Recipe Modal -->
+    <div class="modal" id="recipeModal" hidden>
+
+        <div class="modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitle">
+
+            <button id="closeModal" class="close-modal"
+                    aria-label="Close">×</button>
+
+            <img id="modalImage" src="" alt="">
+
+            <div class="modal-body">
+
+                <p id="modalCategory" class="subtitle"></p>
+
+                <h2 id="modalTitle"></h2>
+
+                <p id="modalTime" class="modal-time"></p>
+
+                <button id="modalFavorite" class="modal-favorite"></button>
+
+                <h3 data-i18n="ingredients">Ingredients</h3>
+                <ul id="modalIngredients"></ul>
+
+                <h3 data-i18n="instructions">Instructions</h3>
+                <ol id="modalInstructions"></ol>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
